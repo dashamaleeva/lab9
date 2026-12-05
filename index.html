@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bella Italia — Ресторан итальянской кухни</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <div class="brand-logo">BI</div>
+        <div>
+          <div class="brand-title">Bella Italia</div>
+          <div class="brand-subtitle">Ресторан</div>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" id="sidebarNav">
+        <button class="nav-item active" data-section="menu">🏠 Главная</button>
+        <button class="nav-item" data-section="menu">🍽️ Меню</button>
+        <button class="nav-item" data-section="cart-focus">🛒 Мой заказ</button>
+        <button class="nav-item" data-section="promo">🎁 Акции</button>
+        <button class="nav-item" data-section="about">ℹ️ О ресторане</button>
+        <button class="nav-item" data-section="contacts">📍 Контакты</button>
+      </nav>
+    </aside>
+
+    
+    <main class="main-content">
+      
+      <header class="topbar">
+        <div class="topbar__title">
+          <h1><span>Bella Italia</span> — Ресторан итальянской кухни</h1>
+          <div class="topbar__info">
+            <span>🕒 Пн–Вс: 10:00 – 23:00</span>
+            <span>📞 +7 (917) 701-45-67</span>
+            <span>📍 г. Йошкар-Ола, б-р Чавайна, 10</span>
+          </div>
+        </div>
+
+        <div class="topbar__actions">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Поиск блюд..." aria-label="Поиск блюд">
+          </div>
+          <button class="icon-btn" id="favFilterBtn" title="Избранные блюда">
+            🤍 <span class="badge" id="favCount">0</span>
+          </button>
+          <button class="icon-btn mobile-cart-btn" id="scrollToCartBtn" title="Перейти к заказу">
+            🛒 <span class="badge" id="headerCartCount">0</span>
+          </button>
+        </div>
+      </header>
+
+      
+      <section class="hero-banner" style="background-image: linear-gradient(90deg, rgba(20, 20, 20, 0.88) 35%, rgba(20, 20, 20, 0.35) 100%), url('images/banner.png');">
+        <div class="hero-banner__content">
+          <h2>Итальянская кухня<br>с любовью к традициям</h2>
+          <p>Вкусные блюда, уютная атмосфера, незабываемые впечатления</p>
+          <button class="btn btn-primary" id="openBookingBtn">Забронировать столик →</button>
+        </div>
+      </section>
+
+      
+      <div class="info-banner hidden" id="infoBanner"></div>
+
+      
+      <section class="categories-bar" id="categoriesBar" aria-label="Категории блюд"></section>
+
+      
+      <section class="catalog-section">
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </section>
+    </main>
+
+    
+    <aside class="cart-panel" id="cartPanel">
+      <div class="cart-panel__header">
+        <h2>Ваш заказ (<span id="cartTotalQty">0</span>)</h2>
+        <button class="btn-link" id="clearCartBtn">Очистить</button>
+      </div>
+
+      
+      <div class="status-message hidden" id="cartStatusMessage"></div>
+
+      
+      <div class="cart-items" id="cartItems"></div>
+
+      
+      <form class="promo-form" id="promoForm" novalidate>
+        <input type="text" id="promoInput" placeholder="Промокод">
+        <button type="submit" class="btn btn-secondary">Применить</button>
+      </form>
+
+      
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Сумма товаров</span>
+          <span id="subtotalPrice">0 ₽</span>
+        </div>
+        <div class="summary-row discount-row hidden" id="discountRow">
+          <span>Скидка (10%)</span>
+          <span id="discountAmount">- 0 ₽</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Итого</span>
+          <span id="totalPrice">0 ₽</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="checkoutBtn">Оформить заказ →</button>
+
+      <div class="delivery-note" id="deliveryNote">
+        🚚 Бесплатная доставка при заказе от 2 000 ₽
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop hidden" id="dishModal">
+    <div class="modal-window">
+      <button class="modal-close" id="closeDishModal" aria-label="Закрыть">✕</button>
+      <div class="dish-modal-body" id="dishModalBody"></div>
+    </div>
+  </div>
+
+  
+  <div class="modal-backdrop hidden" id="bookingModal">
+    <div class="modal-window">
+      <button class="modal-close" id="closeBookingModal" aria-label="Закрыть">✕</button>
+      <h2>Бронирование столика</h2>
+      <p class="modal-subtitle">Заполните данные, и мы подготовим лучший столик к вашему приходу</p>
+
+      <form class="booking-form" id="bookingForm" novalidate>
+        <div class="form-row">
+          <label>
+            Дата *
+            <input type="date" id="bookingDate" required>
+          </label>
+          <label>
+            Время *
+            <input type="time" id="bookingTime" value="19:00" required>
+          </label>
+        </div>
+
+        <label>
+          Количество гостей *
+          <input type="number" id="bookingGuests" min="1" max="12" value="2" required>
+        </label>
+
+        <div class="form-row">
+          <label>
+            Ваше имя *
+            <input type="text" id="bookingName" placeholder="Иван Иванов" required>
+          </label>
+          <label>
+            Телефон *
+            <input type="tel" id="bookingPhone" placeholder="+7 (999) 123-45-67" required>
+          </label>
+        </div>
+
+        <label>
+          Комментарий (необязательно)
+          <textarea id="bookingComment" rows="2" placeholder="Например: у окна, особые пожелания..."></textarea>
+        </label>
+
+        <div class="form-feedback hidden" id="bookingFeedback"></div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelBookingBtn">Отмена</button>
+          <button type="submit" class="btn btn-primary">Забронировать</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
